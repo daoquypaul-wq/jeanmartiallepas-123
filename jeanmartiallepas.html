@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jean Martial Lepas — Entrepreneur en bâtiment à Apach</title>
+<meta name="description" content="Jean Martial Lepas, entrepreneur en bâtiment à Apach (57). Construction, extension, rénovation et aménagement d'appartements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphite:#1d2125;
+    --graphite-2:#262b31;
+    --mortar:#e7e1d3;
+    --mortar-2:#dcd4c2;
+    --stone-line:#3a4048;
+    --blueprint:#386790;
+    --blueprint-light:#7fa5c7;
+    --amber:#d98a2b;
+    --chalk:#f3efe6;
+    --ink:#1d2125;
+    --muted-dark:#98a2ab;
+    --muted-light:#6b665c;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--mortar);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* dimension-line divider, used as recurring structural motif */
+  .dim{
+    display:flex;align-items:center;gap:14px;
+    margin:0 0 40px 0;
+  }
+  .dim::before, .dim::after{
+    content:"";flex:1;height:1px;background:currentColor;opacity:.35;
+    background-image:linear-gradient(currentColor, currentColor);
+  }
+  .dim span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    opacity:.7;white-space:nowrap;
+  }
+
+  /* header */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(29,33,37,.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--stone-line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    height:68px;color:var(--chalk);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:16px;}
+  .brand-mark{
+    width:34px;height:34px;border:1.5px solid var(--blueprint-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono';font-size:12px;color:var(--blueprint-light);
+    position:relative;
+  }
+  .brand-mark::before,.brand-mark::after{content:"";position:absolute;width:5px;height:5px;border:1px solid var(--blueprint-light);}
+  .brand-mark::before{top:-3px;left:-3px;border-right:none;border-bottom:none;}
+  .brand-mark::after{bottom:-3px;right:-3px;border-left:none;border-top:none;}
+  nav ul{list-style:none;display:flex;gap:32px;margin:0;padding:0;}
+  nav ul a{
+    text-decoration:none;font-size:14px;color:var(--chalk);opacity:.8;
+    transition:opacity .2s ease;
+  }
+  nav ul a:hover{opacity:1;}
+  .nav-cta{
+    font-family:'IBM Plex Mono';font-size:13px;
+    border:1px solid var(--blueprint-light);color:var(--chalk);
+    padding:9px 16px;text-decoration:none;white-space:nowrap;
+    transition:background .2s ease;
+  }
+  .nav-cta:hover{background:var(--blueprint);border-color:var(--blueprint);}
+  .menu-btn{display:none;background:none;border:1px solid var(--stone-line);color:var(--chalk);padding:8px 10px;font-size:20px;line-height:1;}
+  @media (max-width:860px){
+    nav ul{position:absolute;top:68px;left:0;right:0;background:var(--graphite);
+      flex-direction:column;gap:0;border-bottom:1px solid var(--stone-line);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;}
+    nav ul.open{max-height:320px;}
+    nav ul li{width:100%;}
+    nav ul a{display:block;padding:16px 32px;border-top:1px solid var(--stone-line);}
+    .menu-btn{display:block;}
+    .nav-cta{display:none;}
+  }
+
+  /* hero */
+  .hero{
+    background:var(--graphite);color:var(--chalk);
+    padding:150px 0 90px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:
+      linear-gradient(var(--stone-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--stone-line) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse at 70% 30%, black, transparent 70%);
+            mask-image:radial-gradient(ellipse at 70% 30%, black, transparent 70%);
+  }
+  .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;}
+  @media (max-width:900px){.hero-inner{grid-template-columns:1fr;}}
+  .eyebrow{
+    font-family:'IBM Plex Mono';font-size:12px;letter-spacing:.16em;
+    color:var(--blueprint-light);text-transform:uppercase;margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(34px,5vw,54px);font-weight:700;line-height:1.08;margin-bottom:22px;}
+  .hero p.lead{font-size:17px;color:var(--muted-dark);max-width:44ch;margin-bottom:34px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono';font-size:13px;letter-spacing:.02em;
+    padding:14px 22px;text-decoration:none;border:1px solid transparent;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--amber);color:var(--graphite);font-weight:500;}
+  .btn-primary:hover{background:#e69c42;}
+  .btn-ghost{border-color:var(--muted-dark);color:var(--chalk);}
+  .btn-ghost:hover{border-color:var(--chalk);}
+
+  .house-wrap{position:relative;}
+  .house-wrap svg{width:100%;height:auto;}
+  .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s ease forwards .3s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .fadein{opacity:0;animation:fadeIn 1s ease forwards 1.6s;}
+  @keyframes fadeIn{to{opacity:1;}}
+  @media (prefers-reduced-motion:reduce){
+    .draw{stroke-dashoffset:0;animation:none;}
+    .fadein{opacity:1;animation:none;}
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  section{padding:96px 0;}
+  .section-dark{background:var(--graphite);color:var(--chalk);}
+  .eyebrow-light{color:var(--muted-light);}
+  .eyebrow-dark{color:var(--blueprint-light);}
+  h2.section-title{font-size:clamp(26px,3.6vw,36px);font-weight:600;margin-bottom:14px;}
+  .section-sub{max-width:56ch;color:var(--muted-light);margin-bottom:52px;}
+  .section-dark .section-sub{color:var(--muted-dark);}
+
+  /* services */
+  .grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--stone-line);border:1px solid var(--stone-line);}
+  @media (max-width:900px){.grid-services{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:640px){.grid-services{grid-template-columns:1fr;}}
+  .card{background:var(--mortar-2);padding:30px 26px;min-height:190px;}
+  .card .num{font-family:'IBM Plex Mono';font-size:12px;color:var(--blueprint);opacity:.8;}
+  .card h3{font-size:18px;margin:14px 0 10px;}
+  .card p{font-size:14.5px;color:var(--muted-light);margin:0;}
+  .card svg{width:30px;height:30px;stroke:var(--blueprint);margin-bottom:6px;}
+
+  /* process */
+  .process-list{display:flex;flex-direction:column;}
+  .step{
+    display:grid;grid-template-columns:90px 1fr;gap:24px;
+    padding:28px 0;border-top:1px solid var(--stone-line);
+  }
+  .process-list .step:last-child{border-bottom:1px solid var(--stone-line);}
+  .step .num{font-family:'Space Grotesk';font-weight:700;font-size:34px;color:var(--blueprint-light);}
+  .step h3{font-size:19px;margin-bottom:6px;}
+  .step p{margin:0;color:var(--muted-dark);font-size:14.5px;max-width:60ch;}
+  @media (max-width:600px){.step{grid-template-columns:56px 1fr;}.step .num{font-size:26px;}}
+
+  /* about / values */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:start;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--muted-light);font-size:15.5px;}
+  .about-grid p.big{font-size:19px;color:var(--ink);font-family:'Space Grotesk';font-weight:500;line-height:1.4;margin-bottom:20px;}
+  .values{display:flex;flex-direction:column;gap:0;}
+  .value{padding:18px 0;border-top:1px solid var(--stone-line);display:flex;justify-content:space-between;align-items:baseline;}
+  .values .value:last-child{border-bottom:1px solid var(--stone-line);}
+  .value span.tag{font-family:'IBM Plex Mono';font-size:12px;color:var(--muted-light);}
+
+  /* zone */
+  .zone-box{
+    border:1px solid var(--stone-line);padding:40px;position:relative;
+  }
+  .zone-box::before{content:"";position:absolute;top:8px;left:8px;right:8px;bottom:8px;border:1px solid var(--stone-line);pointer-events:none;}
+  .zone-box p{color:var(--muted-dark);max-width:60ch;}
+  .zone-box .radius{
+    font-family:'IBM Plex Mono';font-size:13px;color:var(--blueprint-light);
+    margin-top:18px;display:inline-block;
+  }
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;}
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-info .item{margin-bottom:26px;}
+  .contact-info .label{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-light);margin-bottom:6px;}
+  .contact-info .value-line{font-size:18px;font-family:'Space Grotesk';font-weight:500;}
+  form{display:flex;flex-direction:column;gap:16px;}
+  form label{font-family:'IBM Plex Mono';font-size:12px;letter-spacing:.06em;color:var(--muted-light);}
+  form input, form textarea{
+    background:var(--mortar);border:1px solid var(--stone-line);
+    color:var(--ink);padding:12px 14px;font-family:'IBM Plex Sans';font-size:15px;
+    border-radius:var(--radius);
+  }
+  form input:focus, form textarea:focus{outline:2px solid var(--blueprint);outline-offset:1px;}
+  form textarea{resize:vertical;min-height:110px;}
+  .form-status{font-family:'IBM Plex Mono';font-size:13px;color:var(--blueprint-light);min-height:18px;}
+
+  footer{
+    background:var(--graphite);color:var(--muted-dark);
+    padding:34px 0;font-size:13px;
+  }
+  .footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+
+  :focus-visible{outline:2px solid var(--blueprint);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="brand-mark">JL</span> Jean Martial Lepas</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <ul id="navList">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Déroulé</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#zone">Zone</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Demander un devis</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Entrepreneur en bâtiment · Apach (57480)</div>
+      <h1>Construire juste.<br>Rénover avec soin.</h1>
+      <p class="lead">Jean Martial Lepas conçoit, construit et transforme maisons, appartements et bâtiments à Apach et dans les environs — du gros œuvre aux finitions.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Demander un devis</a>
+        <a class="btn btn-ghost" href="tel:+33600000000">📞 06 XX XX XX XX</a>
+      </div>
+    </div>
+    <div class="house-wrap" aria-hidden="true">
+      <svg viewBox="0 0 420 320" fill="none">
+        <polyline class="draw" points="60,180 60,280 340,280 340,180" stroke="#f3efe6" stroke-width="2"/>
+        <polyline class="draw" points="60,180 200,90 340,180" stroke="#f3efe6" stroke-width="2"/>
+        <rect class="draw" x="175" y="220" width="50" height="60" stroke="#7fa5c7" stroke-width="2"/>
+        <rect class="draw" x="95" y="205" width="40" height="35" stroke="#7fa5c7" stroke-width="2"/>
+        <rect class="draw" x="265" y="205" width="40" height="35" stroke="#7fa5c7" stroke-width="2"/>
+        <line class="draw" x1="60" y1="305" x2="340" y2="305" stroke="#98a2ab" stroke-width="1"/>
+        <line class="draw" x1="60" y1="300" x2="60" y2="310" stroke="#98a2ab" stroke-width="1"/>
+        <line class="draw" x1="340" y1="300" x2="340" y2="310" stroke="#98a2ab" stroke-width="1"/>
+        <text class="fadein" x="200" y="303" fill="#98a2ab" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">8,40 m</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="dim eyebrow-light"><span>Prestations</span></div>
+      <h2 class="section-title">Un savoir-faire, tous les travaux de bâtiment</h2>
+      <p class="section-sub">De la construction neuve à l'aménagement d'un appartement, chaque chantier est chiffré, planifié et suivi par un interlocuteur unique.</p>
+    </div>
+    <div class="grid-services reveal">
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>
+        <div class="num">01</div>
+        <h3>Construction neuve</h3>
+        <p>Maison individuelle ou petit collectif, du gros œuvre à la mise hors d'eau / hors d'air.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 21V9l8-5 8 5v12M4 21h16M9 21v-5h6v5"/><path d="M14 4l6 3.5"/></svg>
+        <div class="num">02</div>
+        <h3>Extension & surélévation</h3>
+        <p>Agrandir sans dénaturer : extension, véranda, étage supplémentaire.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        <div class="num">03</div>
+        <h3>Rénovation complète</h3>
+        <p>Remise à neuf d'un bâtiment ancien : structure, isolation, distribution des pièces.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><path d="M4 12h16M12 4v16"/></svg>
+        <div class="num">04</div>
+        <h3>Aménagement d'appartements</h3>
+        <p>Cloisons, revêtements, cuisine, salle de bain : un logement repensé pièce par pièce.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 21l9-4 9 4M4 17V9l8-4 8 4v8"/></svg>
+        <div class="num">05</div>
+        <h3>Maçonnerie générale</h3>
+        <p>Fondations, murs, dalles, ouvertures : le savoir-faire du gros œuvre.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 4l16 16M4 20L20 4"/></svg>
+        <div class="num">06</div>
+        <h3>Second œuvre & finitions</h3>
+        <p>Plâtrerie, carrelage, peinture : les finitions qui font la différence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="section-dark">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="dim eyebrow-dark"><span>Déroulé d'un chantier</span></div>
+      <h2 class="section-title">Quatre étapes, un seul interlocuteur</h2>
+      <p class="section-sub">Chaque projet suit le même déroulé, du premier échange à la remise des clés.</p>
+    </div>
+    <div class="process-list reveal">
+      <div class="step">
+        <div class="num">01</div>
+        <div><h3>Diagnostic</h3><p>Visite du site, écoute du projet et des contraintes, premières recommandations.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <div><h3>Devis détaillé</h3><p>Chiffrage poste par poste, sans surprise à l'arrivée sur le chantier.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <div><h3>Chantier</h3><p>Exécution suivie, respect des délais annoncés et propreté du site.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <div><h3>Réception</h3><p>Vérification conjointe, levée des réserves, remise des clés.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apropos">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="dim eyebrow-light"><span>À propos</span></div>
+      <p class="big">Jean Martial Lepas accompagne les particuliers et les petites copropriétés d'Apach et des environs sur tous les travaux de bâtiment.</p>
+      <p>Construction, rénovation, agrandissement : chaque chantier est mené avec la même exigence — un travail propre, des délais tenus, et un contact direct avec l'entrepreneur du premier rendez-vous à la remise des clés.</p>
+    </div>
+    <div class="values reveal">
+      <div class="value"><span>Rigueur</span><span class="tag mono">devis clair</span></div>
+      <div class="value"><span>Délais tenus</span><span class="tag mono">planning suivi</span></div>
+      <div class="value"><span>Finitions soignées</span><span class="tag mono">gros œuvre → finitions</span></div>
+      <div class="value"><span>Un seul interlocuteur</span><span class="tag mono">du devis aux clés</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="zone" class="section-dark">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="dim eyebrow-dark"><span>Zone d'intervention</span></div>
+      <h2 class="section-title">Basé à Apach, aux Trois Frontières</h2>
+    </div>
+    <div class="zone-box reveal">
+      <p>Jean Martial Lepas intervient à Apach et dans les communes voisines de la vallée de la Moselle, dans le secteur des Trois Frontières (France, Allemagne, Luxembourg).</p>
+      <span class="radius">Apach (57480) — rayon d'intervention à préciser selon le chantier</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="dim eyebrow-light"><span>Contact</span></div>
+      <h2 class="section-title" style="margin-bottom:28px;">Parlons de votre projet</h2>
+      <div class="item">
+        <div class="label">Téléphone</div>
+        <a class="value-line" href="tel:+33600000000">06 XX XX XX XX</a>
+      </div>
+      <div class="item">
+        <div class="label">E-mail</div>
+        <a class="value-line" href="mailto:contact@jeanmartiallepas-batiment.fr">contact@jeanmartiallepas-batiment.fr</a>
+      </div>
+      <div class="item">
+        <div class="label">Secteur</div>
+        <div class="value-line">Apach (57480) et environs</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form id="contactForm">
+        <div>
+          <label for="name">Nom</label>
+          <input id="name" name="name" type="text" required placeholder="Votre nom">
+        </div>
+        <div>
+          <label for="phone">Téléphone</label>
+          <input id="phone" name="phone" type="tel" required placeholder="Votre numéro">
+        </div>
+        <div>
+          <label for="message">Votre projet</label>
+          <textarea id="message" name="message" required placeholder="Décrivez le type de travaux, le bâtiment concerné, et vos délais souhaités."></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="align-self:flex-start;">Envoyer la demande</button>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>© <span id="year"></span> Jean Martial Lepas — Entrepreneur en bâtiment, Apach</div>
+    <div class="mono">Devis gratuit sur demande</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const navList = document.getElementById('navList');
+  menuBtn.addEventListener('click', () => {
+    const open = navList.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navList.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // contact form -> mailto
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const message = form.message.value.trim();
+    const subject = encodeURIComponent('Demande de devis — ' + name);
+    const body = encodeURIComponent('Nom : ' + name + '\nTéléphone : ' + phone + '\n\n' + message);
+    window.location.href = 'mailto:contact@jeanmartiallepas-batiment.fr?subject=' + subject + '&body=' + body;
+    status.textContent = 'Ouverture de votre messagerie…';
+  });
+</script>
+
+</body>
+</html>
